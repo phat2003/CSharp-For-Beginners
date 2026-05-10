@@ -4,7 +4,7 @@ namespace HelloWorld //cú pháp khai báo namespace
 {
     class Student
     {
-        public string StudentName { set; get; }
+        public string StudentName { set; get; }//biến này cho phép nhận và gán giá trị cho nó.
     }
     internal class Program
     {
@@ -46,7 +46,7 @@ namespace HelloWorld //cú pháp khai báo namespace
 
             ChangeReferenceType(sdt1);
 
-            Console.WriteLine(sdt1.StudentName);
+            Console.WriteLine(sdt1.StudentName);//in ra giá trị của StudentName sau khi gọi hàm ChangeReferenceType là "Steve" vì tham số sdt2 trong hàm ChangeReferenceType là một tham chiếu đến đối tượng StudentName, nên khi thay đổi giá trị của StudentName thông qua sdt2 thì giá trị của StudentName trong đối tượng sdt1 cũng bị thay đổi theo.
 
             Console.Read();
         }
