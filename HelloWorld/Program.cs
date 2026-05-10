@@ -2,30 +2,53 @@
 
 namespace HelloWorld //cú pháp khai báo namespace
 {
+    class Student
+    {
+        public string StudentName { set; get; }
+    }
     internal class Program
     {
+        /* kiểu tham trị
+        static void ChangeValue(int x)
+        {
+            x = 10;
+            Console.WriteLine(x);
+        }
         static void Main(string[] args)
         {
-            string myName = "Pham Anh Tien Phat";//khai báo biến myName kiểu String và gán giá trị "Pham Anh Tien Phat"
-            string[] myNames = myName.Split(' ');//chuyển đổi chuỗi myName thành chữ hoa bằng phương thức ToUpper() và gán lại cho biến myName
-            GoShopping();//gọi phương thức GoShopping() bên dưới
-            /*
-             Comment nhiều dòng.
-             */
-            Console.WriteLine("My name is: " + myName);
+            int i = 100;
+            Console.WriteLine(i);//in ra giá trị của i trước khi gọi hàm ChangeValue là 100
+
+            ChangeValue(i);//in ra giá trị của i sau khi gọi hàm ChangeValue là 10 nhưng giá trị của i vẫn là 100 vì tham số x trong hàm ChangeValue chỉ là một bản sao của i (biến tham trị), không phải là tham chiếu đến i
+
+            Console.WriteLine(i);//in ra giá trị của i sau khi gọi hàm ChangeValue là 100 vì giá trị của i không bị thay đổi bởi hàm ChangeValue
+
             Console.Read();
-
         }
-        /// <summary>
-        /// comment dạng xml
-        /// </summary>
-        static void GoShopping()//muốn gọi phương thức GoShopping() ở chỗ khác thì phải ghi là static,nếu không sẽ báo lỗi.
+        */
+
+
+        static void ChangeValue(int x)
         {
-            //Method content
+            x = 10;
+            Console.WriteLine(x);
         }
-    }
-    class PersonHub
-    {
 
+        static void ChangeReferenceType(Student sdt2)
+        {
+            sdt2.StudentName = "Steve";//tham chiếu đến StudentName và gán giá trị cho biến StudentName được phép get và set cho biến này như đã khai báo cho class Student ở trên.
+        }
+
+        static void Main(string[] args)
+        {
+            Student sdt1 = new Student();
+            sdt1.StudentName = "Bill";
+
+            ChangeReferenceType(sdt1);
+
+            Console.WriteLine(sdt1.StudentName);
+
+            Console.Read();
+        }
     }
 }
